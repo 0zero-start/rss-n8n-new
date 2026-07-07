@@ -20,11 +20,14 @@ type EditorState = {
   content: NewsContent;
   overflowFields: string[];
   preset: TemplatePreset;
+  projectState: ProjectState;
 };
 
 type EditorAction =
   | { type: "content"; field: keyof NewsContent; value: string }
-  | { type: "preset"; preset: TemplatePreset };
+  | { type: "preset"; preset: TemplatePreset }
+  | { type: "submitReview" }
+  | { type: "approve" };
 
 function reducer(state: EditorState, action: EditorAction): EditorState {
   switch (action.type) {
@@ -35,6 +38,10 @@ function reducer(state: EditorState, action: EditorAction): EditorState {
       };
     case "preset":
       return { ...state, preset: action.preset };
+    case "submitReview":
+      return { ...state, projectState: "pending_review" };
+    case "approve":
+      return { ...state, projectState: "approved" };
   }
 }
 
@@ -42,12 +49,19 @@ export function Editor({ initialProject }: { initialProject: EditorProject }) {
   const [state, dispatch] = useReducer(reducer, {
     content: initialProject.content,
     overflowFields: [],
-    preset: "wechat-cover"
+    preset: "wechat-cover",
+    projectState: initialProject.state
   });
 
   return (
     <div className="editor">
-      <TopBar canExport={state.overflowFields.length === 0} />
+      <TopBar
+        canExport={
+          state.projectState === "approved" && state.overflowFields.length === 0
+        }
+        onApprove={() => dispatch({ type: "approve" })}
+        onSubmitReview={() => dispatch({ type: "submitReview" })}
+      />
       <div className="editor-layout">
         <ContentPanel
           content={state.content}
