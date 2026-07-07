@@ -1,7 +1,7 @@
 # 新闻资讯采集与视觉资产生成系统设计规格
 
 日期：2026-07-07  
-状态：已完成方案讨论，等待书面规格复核  
+状态：用户已确认
 目标环境：Windows + Docker Desktop 本地验证，GitHub 版本管理，Linux 服务器 Docker 部署
 
 ## 1. 项目目标
@@ -699,4 +699,3 @@ git clone
 - RSSHub 路由：<https://rsshub.netlify.app/routes>
 - Miniflux 过滤规则：<https://miniflux.app/docs/rules.html>
 - FreshRSS 过滤说明：<https://freshrss.github.io/FreshRSS/en/users/10_filter.html>
-
