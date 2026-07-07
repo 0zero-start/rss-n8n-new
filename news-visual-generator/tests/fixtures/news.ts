@@ -1,3 +1,5 @@
+import type { NewsContent } from "../../src/domain/news-content";
+
 export const validContent = {
   title: "平台正在重新定义 AI 购物入口",
   summary: "新一代产品开始替用户完成商品比较与行动执行。",
@@ -7,4 +9,4 @@ export const validContent = {
   publishedAt: "2026-07-07T08:00:00+08:00",
   category: "电商观察",
   needsReview: false
-};
+} satisfies NewsContent;

@@ -27,18 +27,55 @@ it("trims text fields and defaults needsReview to false", () => {
   expect(result.needsReview).toBe(false);
 });
 
-it("requires exactly three points and a source URL", () => {
+it("requires exactly three points", () => {
   const result = NewsContentSchema.safeParse({
-    title: "平台正在重新定义 AI 购物入口",
-    summary: "新一代产品开始替用户完成商品比较与行动执行。",
-    points: ["一", "二"],
-    sourceName: "官方博客",
-    sourceUrl: "not-a-url",
-    publishedAt: "2026-07-07T08:00:00+08:00",
-    category: "电商观察"
+    ...validContent,
+    points: ["一", "二"]
   });
 
   expect(result.success).toBe(false);
+});
+
+it("rejects an invalid source URL", () => {
+  const result = NewsContentSchema.safeParse({
+    ...validContent,
+    sourceUrl: "not-a-url"
+  });
+
+  expect(result.success).toBe(false);
+});
+
+it("rejects a javascript source URL", () => {
+  const result = NewsContentSchema.safeParse({
+    ...validContent,
+    sourceUrl: "javascript:alert(1)"
+  });
+
+  expect(result.success).toBe(false);
+});
+
+it("rejects an FTP source URL", () => {
+  const result = NewsContentSchema.safeParse({
+    ...validContent,
+    sourceUrl: "ftp://example.com/article"
+  });
+
+  expect(result.success).toBe(false);
+});
+
+it("accepts HTTP and HTTPS source URLs", () => {
+  expect(
+    NewsContentSchema.safeParse({
+      ...validContent,
+      sourceUrl: "http://example.com/article"
+    }).success
+  ).toBe(true);
+  expect(
+    NewsContentSchema.safeParse({
+      ...validContent,
+      sourceUrl: "https://example.com/article"
+    }).success
+  ).toBe(true);
 });
 
 it("rejects values beyond the content boundaries", () => {
