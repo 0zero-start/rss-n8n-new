@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 .superpowers/
+.worktrees/
 node_modules/
 .next/
 coverage/
@@ -12,4 +13,3 @@ data/
 *.local
 .DS_Store
 Thumbs.db
-
