@@ -33,13 +33,7 @@ services:
       - "127.0.0.1:59000:9000"
       - "127.0.0.1:59001:9001"
     healthcheck:
-      test:
-        [
-          "CMD",
-          "sh",
-          "-c",
-          "mc ready local || curl -f http://127.0.0.1:9000/minio/health/live"
-        ]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9000/minio/health/live"]
       interval: 5s
       timeout: 5s
       retries: 12
