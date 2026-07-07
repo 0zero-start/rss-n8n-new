@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.superpowers/
+node_modules/
+.next/
+coverage/
+dist/
+output/
+data/
+*.log
+*.local
+.DS_Store
+Thumbs.db
+
