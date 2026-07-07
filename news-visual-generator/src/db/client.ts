@@ -7,6 +7,8 @@ export type Database = {
   client: postgres.Sql;
 };
 
+let singleton: Database | null = null;
+
 export function createDatabase(
   databaseUrl =
     process.env.DATABASE_URL ??
@@ -21,4 +23,9 @@ export function createDatabase(
 
 export async function closeDatabase(database: Database): Promise<void> {
   await database.client.end({ timeout: 5 });
+}
+
+export function getDatabase(): Database {
+  singleton ??= createDatabase();
+  return singleton;
 }

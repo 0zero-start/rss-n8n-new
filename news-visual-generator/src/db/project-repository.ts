@@ -13,6 +13,7 @@ import {
   projects,
   renderJobs
 } from "./schema";
+import type { ProjectState } from "../domain/project-state";
 
 type VersionActor = "human" | "ai";
 
@@ -105,6 +106,29 @@ export function createProjectRepository(database: Database) {
         .orderBy(asc(projectVersions.versionNumber));
 
       return rows.map(mapVersion);
+    },
+
+    async getProject(projectId: string): Promise<Project | null> {
+      const [project] = await database.db
+        .select()
+        .from(projects)
+        .where(eq(projects.id, projectId));
+
+      return project ?? null;
+    },
+
+    async setProjectState(
+      projectId: string,
+      state: ProjectState
+    ): Promise<Project> {
+      const [project] = await database.db
+        .update(projects)
+        .set({ state, updatedAt: new Date() })
+        .where(eq(projects.id, projectId))
+        .returning();
+
+      if (!project) throw new Error("PROJECT_NOT_FOUND");
+      return project;
     }
   };
 }
