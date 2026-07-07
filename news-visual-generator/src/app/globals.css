@@ -4,4 +4,161 @@
 
 body {
   margin: 0;
+  background: #ede8dd;
+  color: #171715;
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.editor {
+  min-height: 100dvh;
+}
+
+.editor-topbar {
+  align-items: center;
+  background: #ede8dd;
+  border-bottom: 1px solid #171715;
+  display: flex;
+  height: 76px;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+
+.editor-topbar h1 {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 4px 0 0;
+}
+
+.panel-kicker {
+  color: #ee4433;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.topbar-actions button,
+.preset-button {
+  background: #171715;
+  border: 1px solid #171715;
+  color: #ede8dd;
+  padding: 10px 14px;
+}
+
+.editor-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr) 300px;
+  min-height: calc(100dvh - 76px);
+}
+
+.editor-panel {
+  background: #e4ded2;
+  padding: 22px;
+}
+
+.editor-panel-left {
+  border-right: 1px solid #171715;
+}
+
+.editor-panel-right {
+  border-left: 1px solid #171715;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.field span,
+.asset-label {
+  color: #5e5a51;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea {
+  background: #f4efe6;
+  border: 1px solid #171715;
+  color: #171715;
+  min-width: 0;
+  padding: 12px;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.editor-canvas {
+  background: #d9d0c1;
+  display: grid;
+  min-width: 0;
+  overflow: auto;
+  padding: 32px;
+  place-items: center;
+}
+
+.canvas-shell {
+  background: #171715;
+  box-shadow: 0 30px 80px rgba(23, 23, 21, 0.25);
+  padding: 20px;
+}
+
+.canvas-scale {
+  overflow: hidden;
+}
+
+.preset-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.preset-button[aria-pressed="true"] {
+  background: #ee4433;
+  border-color: #ee4433;
+}
+
+.asset-box,
+.overflow-ok,
+.overflow-warning {
+  border: 1px solid #171715;
+  margin-top: 22px;
+  padding: 14px;
+}
+
+.asset-box p,
+.overflow-ok,
+.overflow-warning {
+  color: #5e5a51;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.overflow-warning {
+  color: #ee4433;
 }
